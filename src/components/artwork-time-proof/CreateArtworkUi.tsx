@@ -3,7 +3,6 @@ import { Fragment, useCallback, useEffect, useState } from 'react';
 import { Box, FormControlLabel, Radio, RadioGroup, Stack, TextField } from '@mui/material';
 import Button from '@mui/material/Button';
 import { FileUploader } from 'react-drag-drop-files';
-import { box, BoxKeyPair } from 'tweetnacl';
 import { saveAs } from 'file-saver';
 import { createSha256Hash } from '../../utils/crypto-util';
 import moment from 'moment';
@@ -26,6 +25,8 @@ import { safeFilename } from '../../utils/misc-util';
 import { EncryptionType } from './types';
 import { loadIrysData } from '../../utils/irys-utils';
 import { errorMessage, infoMessage, isStatusMessage, StatusMessage, warningMessage } from '../../shared/status-message';
+import { newBoxKeyPair } from '../../utils/nacl-util';
+import { BoxKeyPair } from 'tweetnacl';
 
 export function CreateArtworkUi({
   irysAccess,
@@ -39,7 +40,7 @@ export function CreateArtworkUi({
   const [irysDataMessage, setIrysDataMessage] = useState<StatusMessage>();
   const [uploadFile, setUploadFile] = useState<File>();
   const [encryptedContent, setEncryptedContent] = useState<Uint8Array>();
-  const [newKeyPair, setNewKeyPair] = useState<BoxKeyPair>(box.keyPair);
+  const [newKeyPair, setNewKeyPair] = useState<BoxKeyPair>(newBoxKeyPair());
   const [contentHash, setContentHash] = useState('');
 
   const [encryptionType, setEncryptionType] = useState<EncryptionType>('no-encryption');
@@ -189,7 +190,7 @@ export function CreateArtworkUi({
                     <Button
                       key={'new-key-pair'}
                       onClick={() => {
-                        setNewKeyPair(box.keyPair());
+                        setNewKeyPair(newBoxKeyPair());
                       }}
                     >
                       New Key Pair

@@ -43,7 +43,6 @@ reviewing our source code is recommended. We assure you
  that we prioritize the confidentiality of your secret 
  and implement robust security measures. Your private keys
   remain exclusively within your local browser storage, ensuring their utmost protection.
-
 `
 };
 

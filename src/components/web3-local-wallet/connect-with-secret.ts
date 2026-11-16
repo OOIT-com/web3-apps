@@ -6,7 +6,7 @@ import { Buffer } from 'buffer';
 import { AppContextData } from '../AppContextProvider';
 import { decryptEthCryptoBinary } from '../../utils/eth-crypto-utils';
 import { errorMessage, infoMessage } from '../../shared/status-message';
-import { decryptStandalone } from '../../utils/nacl-util';
+import { decryptStandalone } from '../../utils/lecacy-utils';
 
 export type DecryptFun = (msg: Uint8Array) => Promise<Uint8Array | undefined>;
 
@@ -52,7 +52,6 @@ export async function connectWithSecret(
       const decMessageBuff = Buffer.from(decMessageUtf8, 'base64');
       return new Uint8Array(decMessageBuff);
     }
-
     return await decryptEthCryptoBinary(privateKey, message);
   };
 

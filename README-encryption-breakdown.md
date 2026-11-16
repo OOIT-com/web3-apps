@@ -6,11 +6,19 @@ Blockchain is inherently not about encryption rather then about hashes and signa
 
 ## Local Storage Wallet
 
-For convenience an account and its private key are saved in the Local Storage using the "ethers" (npm component) wallet with a user defined login password.
+For convenience accounts and its private keys are saved in the Local Storage using the "ethers" (npm component) wallet with a user defined login password.
+
+`Wallet.fromEncryptedJsonSync(ae.encWalletJson, walletPassword)`
 
 
+## Tweed NaCl
 
+The function `nacl.box.open(data, nonce, publicKey, secretKey)` is used in:
 
+- `decryptStandalone`
+- `DecryptFun` (`decryptStandalone`) with fallback (???) to `decryptEthCryptoBinaryCurves`
+- `decryptEthCryptoBinaryCurves` is based on `@noble/curves/secp256k1`
+- 
 
 
 ### Key Encryption

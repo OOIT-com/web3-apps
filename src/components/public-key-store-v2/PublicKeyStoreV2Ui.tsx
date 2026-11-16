@@ -6,7 +6,6 @@ import {
   PublicKeyStoreV2
 } from '../../contracts/public-key-store/PublicKeyStoreV2-support';
 import { AddressBoxWithCopy } from '../common/AddressBoxWithCopy';
-import nacl from 'tweetnacl';
 import { Buffer } from 'buffer';
 import { StatusMessageElement } from '../common/StatusMessageElement';
 import { displayKey } from '../../utils/enc-dec-utils';
@@ -23,6 +22,7 @@ import {
   successMessage,
   warningMessage
 } from '../../shared/status-message';
+import { fromSecretKey } from '../../utils/nacl-util';
 
 export function PublicKeyStoreV2Ui() {
   const { wrap, web3Session, dispatchSnackbarMessage } = useAppContext();
@@ -183,6 +183,6 @@ async function loadKeyPair(wrap: WrapFun, from: string, publicKeyStoreV2: Public
   alert('missing in loadKeyPair: decryptBuffer(from, buff)');
   const decSecretKeyBuff = Buffer.from(buff);
   const secretKey = new Uint8Array(decSecretKeyBuff);
-  const { publicKey } = nacl.box.keyPair.fromSecretKey(secretKey);
+  const { publicKey } = fromSecretKey(secretKey);
   return { publicKey, secretKey };
 }

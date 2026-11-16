@@ -4,8 +4,7 @@ import {
   EncryptionKeyLocation
 } from '../../contracts/artwork-time-proof/ArtworkTimeProof-support';
 import { Web3Session } from '../../types';
-import * as nacl from 'tweetnacl';
-import { decrypt, encrypt } from '../../utils/nacl-util';
+import { decrypt, encrypt, fromSecretKey } from '../../utils/nacl-util';
 import { createSha256Hash } from '../../utils/crypto-util';
 import { getMySecretKeyV2 } from '../../contracts/public-key-store/PublicKeyStoreV2-support';
 import {
@@ -80,7 +79,7 @@ export const prepareArtwork = async ({
   let encryptedData;
   let encryptedDataHash = '';
   if (encryptionSecret) {
-    const { publicKey, secretKey } = nacl.box.keyPair.fromSecretKey(encryptionSecret);
+    const { publicKey, secretKey } = fromSecretKey(encryptionSecret);
     encryptedData = encrypt(secretKey, data, publicKey);
     if (!encryptedData) {
       return errorMessage('Could not encrypt data!');
@@ -120,7 +119,7 @@ export const decryptArtwork = async ({
 
   let decryptedData;
   if (encryptionSecret) {
-    const { publicKey, secretKey } = nacl.box.keyPair.fromSecretKey(encryptionSecret);
+    const { publicKey, secretKey } = fromSecretKey(encryptionSecret);
 
     decryptedData = decrypt(secretKey, artworkData, publicKey);
     if (!decryptedData) {

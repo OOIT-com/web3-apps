@@ -30,12 +30,6 @@ export const AddAccountUi: FC<{ walletPassword: string; refreshLocalWalletList: 
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
-      {/*<TextField*/}
-      {/*  key={'secret-field'}*/}
-      {/*  label={'Secret (seed phrase or private key)'}*/}
-      {/*  value={secret}*/}
-      {/*  onChange={(e) => setSecret(e.target.value)}*/}
-      {/*/>*/}
       <PasswordTextField
         key={'secret-field'}
         value={secret}
