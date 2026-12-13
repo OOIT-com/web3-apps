@@ -4,6 +4,7 @@
   "author": "Toni Buenter @ OOIT.com AG",
   "private": true,
   "dependencies": {
+    "cross-spawn": ">=7.1.1",
     "@emotion/react": "^11.10.6",
     "@emotion/styled": "^11.10.6",
     "@irys/cli": "^0.0.19",
@@ -57,6 +58,7 @@
     "zipcelx": "^1.6.2"
   },
   "devDependencies": {
+    "cross-spawn": ">=7.1.1",
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
